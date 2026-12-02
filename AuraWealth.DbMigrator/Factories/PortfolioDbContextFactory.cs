@@ -10,18 +10,25 @@ namespace AuraWealth.DbMigrator.Factories
     {
         public PortfolioDbContext CreateDbContext(string[] args)
         {
-            // Build config to read from appsettings.json
+            // appsettings.json -> User Secrets -> environment variables (later ones override earlier)
             var configuration = new ConfigurationBuilder()
                 .SetBasePath(Directory.GetCurrentDirectory())
-                .AddJsonFile("appsettings.json")
+                .AddJsonFile("appsettings.json", optional: true)
+                .AddUserSecrets<PortfolioDbContextFactory>(optional: true)
+                .AddEnvironmentVariables()
                 .Build();
 
-            var builder = new DbContextOptionsBuilder<PortfolioDbContext>();
-            var connectionString = configuration.GetConnectionString("AuraWealthDb");
+            var connectionString = configuration.GetConnectionString("AuraWealthDb")
+                ?? throw new InvalidOperationException("Connection string 'AuraWealthDb' is missing.");
 
-            // Tell EF to store the migrations IN THIS project, under a specific folder
-            builder.UseNpgsql(connectionString, x =>
-                x.MigrationsAssembly(typeof(PortfolioDbContextFactory).Assembly.FullName));
+            var builder = new DbContextOptionsBuilder<PortfolioDbContext>();
+
+            // Store the migrations in this project (Migrations/Portfolio)
+            builder.UseSqlServer(connectionString, sql =>
+            {
+                sql.MigrationsAssembly(typeof(PortfolioDbContextFactory).Assembly.FullName);
+                sql.EnableRetryOnFailure();
+            });
 
             return new PortfolioDbContext(builder.Options);
         }

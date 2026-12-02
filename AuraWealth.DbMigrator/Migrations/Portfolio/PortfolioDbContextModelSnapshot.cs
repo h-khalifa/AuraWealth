@@ -3,8 +3,8 @@ using System;
 using AuraWealth.PortfolioTrading.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -19,18 +19,18 @@ namespace AuraWealth.DbMigrator.Migrations.Portfolio
             modelBuilder
                 .HasDefaultSchema("portfolio")
                 .HasAnnotation("ProductVersion", "10.0.15")
-                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+                .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("AuraWealth.PortfolioTrading.Application.TraderProfiles.ReadModels.TransactionRecord", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("OccurredOn")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal?>("PricePerUnit")
                         .HasColumnType("decimal(18,4)");
@@ -39,17 +39,17 @@ namespace AuraWealth.DbMigrator.Migrations.Portfolio
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<string>("Symbol")
-                        .HasColumnType("text");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("TotalAmount")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<Guid>("TraderId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("TransactionType")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -64,7 +64,7 @@ namespace AuraWealth.DbMigrator.Migrations.Portfolio
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -76,7 +76,7 @@ namespace AuraWealth.DbMigrator.Migrations.Portfolio
                     b.OwnsOne("AuraWealth.PortfolioTrading.Domain.Common.Money", "CashBalance", b1 =>
                         {
                             b1.Property<Guid>("TraderProfileId")
-                                .HasColumnType("uuid");
+                                .HasColumnType("uniqueidentifier");
 
                             b1.Property<decimal>("Amount")
                                 .HasColumnType("decimal(18,4)")
@@ -85,7 +85,7 @@ namespace AuraWealth.DbMigrator.Migrations.Portfolio
                             b1.Property<string>("CurrencyCode")
                                 .IsRequired()
                                 .HasMaxLength(3)
-                                .HasColumnType("character varying(3)")
+                                .HasColumnType("nvarchar(3)")
                                 .HasColumnName("Currency");
 
                             b1.HasKey("TraderProfileId");
@@ -99,11 +99,11 @@ namespace AuraWealth.DbMigrator.Migrations.Portfolio
                     b.OwnsMany("AuraWealth.PortfolioTrading.Domain.TraderProfiles.AssetHolding", "AssetHoldings", b1 =>
                         {
                             b1.Property<Guid>("TraderProfileId")
-                                .HasColumnType("uuid");
+                                .HasColumnType("uniqueidentifier");
 
                             b1.Property<Guid>("Id")
                                 .ValueGeneratedOnAdd()
-                                .HasColumnType("uuid");
+                                .HasColumnType("uniqueidentifier");
 
                             b1.Property<decimal>("Quantity")
                                 .HasColumnType("decimal(18,4)");
@@ -118,15 +118,15 @@ namespace AuraWealth.DbMigrator.Migrations.Portfolio
                             b1.OwnsOne("AuraWealth.PortfolioTrading.Domain.Common.TickerSymbol", "Symbol", b2 =>
                                 {
                                     b2.Property<Guid>("AssetHoldingTraderProfileId")
-                                        .HasColumnType("uuid");
+                                        .HasColumnType("uniqueidentifier");
 
                                     b2.Property<Guid>("AssetHoldingId")
-                                        .HasColumnType("uuid");
+                                        .HasColumnType("uniqueidentifier");
 
                                     b2.Property<string>("Symbol")
                                         .IsRequired()
                                         .HasMaxLength(5)
-                                        .HasColumnType("character varying(5)")
+                                        .HasColumnType("nvarchar(5)")
                                         .HasColumnName("Symbol");
 
                                     b2.HasKey("AssetHoldingTraderProfileId", "AssetHoldingId");

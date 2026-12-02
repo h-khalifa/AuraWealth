@@ -22,7 +22,8 @@ namespace AuraWealth.PortfolioTrading.Infrastructure
             services.AddDbContext<PortfolioDbContext>((sp, options) =>
             {
                 // Assuming your connection string in appsettings.json is named "AuraWealthDb"
-                options.UseNpgsql(configuration.GetConnectionString("AuraWealthDb"));
+                options.UseSqlServer(configuration.GetConnectionString("AuraWealthDb"),
+                    sql => sql.EnableRetryOnFailure());
 
                 // We resolve the interceptor from the service provider (sp) so it can use MediatR
                 options.AddInterceptors(sp.GetRequiredService<DispatchDomainEventsInterceptor>());
@@ -34,7 +35,7 @@ namespace AuraWealth.PortfolioTrading.Infrastructure
             services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<PortfolioDbContext>());
 
             // 4. Register the blazingly fast Dapper Read Connection
-            services.AddScoped<IReadConnection, PostgresReadConnection>();
+            services.AddScoped<IReadConnection, SqlServerReadConnection>();
 
             // 5. Register the Repositories
             services.AddScoped<IDomainRepository<TraderProfile>, TraderProfileRepository>();

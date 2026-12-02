@@ -1,21 +1,21 @@
 ﻿using AuraWealth.BuildingBlocks.Application.Interfaces;
 using Dapper;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
-using Npgsql;
 using System.Data;
 
 namespace AuraWealth.PortfolioTrading.Infrastructure.Data
 {
-    public class PostgresReadConnection : IReadConnection
+    public class SqlServerReadConnection : IReadConnection
     {
-        private readonly NpgsqlConnection _connection;
+        private readonly SqlConnection _connection;
 
-        public PostgresReadConnection(IConfiguration configuration)
+        public SqlServerReadConnection(IConfiguration configuration)
         {
             // Assuming your connection string is named "AuraWealthDb"
             var connectionString = configuration.GetConnectionString("AuraWealthDb")
                                 ?? throw new InvalidOperationException("Connection string missing.");
-            _connection = new NpgsqlConnection(connectionString);
+            _connection = new SqlConnection(connectionString);
         }
         public async Task<int> ExecuteAsync(string sql, object? param = null)
         {

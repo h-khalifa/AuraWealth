@@ -6,5 +6,6 @@
     "Container (Dockerfile)": {
       "commandName": "Docker"
     }
-  }
+  },
+  "environmentVariables": { "DOTNET_ENVIRONMENT": "Development" }
 }

@@ -49,8 +49,8 @@ namespace AuraWealth.DbMigrator
 
                     // Register DbContexts for the runtime migration execution
                     services.AddDbContext<PortfolioDbContext>(options =>
-                        options.UseNpgsql(connectionString, x =>
-                            x.MigrationsAssembly(typeof(Program).Assembly.FullName)));
+                        options.UseSqlServer(connectionString, x =>
+                            x.MigrationsAssembly(typeof(Program).Assembly.FullName))); 
                 });
     }
 }

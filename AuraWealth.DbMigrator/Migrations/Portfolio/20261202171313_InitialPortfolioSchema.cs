@@ -19,9 +19,9 @@ namespace AuraWealth.DbMigrator.Migrations.Portfolio
                 schema: "portfolio",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    Currency = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
-                    CashBalance = table.Column<decimal>(type: "numeric(18,4)", nullable: false)
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Currency = table.Column<string>(type: "nvarchar(3)", maxLength: 3, nullable: false),
+                    CashBalance = table.Column<decimal>(type: "decimal(18,4)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -33,14 +33,14 @@ namespace AuraWealth.DbMigrator.Migrations.Portfolio
                 schema: "portfolio",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    TraderId = table.Column<Guid>(type: "uuid", nullable: false),
-                    TransactionType = table.Column<string>(type: "text", nullable: false),
-                    Symbol = table.Column<string>(type: "text", nullable: false),
-                    Quantity = table.Column<decimal>(type: "numeric(18,4)", nullable: false),
-                    PricePerUnit = table.Column<decimal>(type: "numeric(18,4)", nullable: false),
-                    TotalAmount = table.Column<decimal>(type: "numeric(18,4)", nullable: false),
-                    OccurredOn = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TraderId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TransactionType = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Symbol = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Quantity = table.Column<decimal>(type: "decimal(18,4)", nullable: true),
+                    PricePerUnit = table.Column<decimal>(type: "decimal(18,4)", nullable: true),
+                    TotalAmount = table.Column<decimal>(type: "decimal(18,4)", nullable: false),
+                    OccurredOn = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -52,10 +52,10 @@ namespace AuraWealth.DbMigrator.Migrations.Portfolio
                 schema: "portfolio",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    TraderProfileId = table.Column<Guid>(type: "uuid", nullable: false),
-                    Symbol = table.Column<string>(type: "character varying(5)", maxLength: 5, nullable: false),
-                    Quantity = table.Column<decimal>(type: "numeric(18,4)", nullable: false)
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TraderProfileId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Symbol = table.Column<string>(type: "nvarchar(5)", maxLength: 5, nullable: false),
+                    Quantity = table.Column<decimal>(type: "decimal(18,4)", nullable: false)
                 },
                 constraints: table =>
                 {
