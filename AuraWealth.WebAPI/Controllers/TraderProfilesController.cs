@@ -82,14 +82,14 @@ namespace AuraWealth.WebAPI.Controllers
         [HttpPost("buy")]
         public async Task<IActionResult> BuyAsset([FromBody] BuyAssetRequest request, CancellationToken cancellationToken)
         {
-            var command = new BuyAssetCommand() { TraderId = _simulatedUserId, TickerSymbol = request.TickerSymbol, Quantity = request.Quantity, UnitPrice = request.Price };
+            var command = new BuyAssetCommand() { TraderId = _simulatedUserId, TickerSymbol = request.TickerSymbol, Quantity = request.Quantity};
             await _mediator.Send(command, cancellationToken);
             return Ok();
         }
         [HttpPost("sell")]
         public async Task<IActionResult> SellAsset([FromBody] SellAssetRequest request, CancellationToken cancellationToken)
         {
-            var command = new SellAssetCommand() { TraderId = _simulatedUserId, TickerSymbol = request.TickerSymbol, Quantity = request.Quantity, UnitPrice = request.Price };
+            var command = new SellAssetCommand() { TraderId = _simulatedUserId, TickerSymbol = request.TickerSymbol, Quantity = request.Quantity};
             await _mediator.Send(command, cancellationToken);
             return Ok();
         }
@@ -128,6 +128,6 @@ namespace AuraWealth.WebAPI.Controllers
     }
 
     // Temporary DTOs for the API requests (these could also live in an API Contracts folder)
-    public record BuyAssetRequest(string TickerSymbol, decimal Quantity, decimal Price);
-    public record SellAssetRequest(string TickerSymbol, decimal Quantity, decimal Price);
+    public record BuyAssetRequest(string TickerSymbol, decimal Quantity);
+    public record SellAssetRequest(string TickerSymbol, decimal Quantity);
 }

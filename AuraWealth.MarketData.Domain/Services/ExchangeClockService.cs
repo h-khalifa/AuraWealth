@@ -34,7 +34,7 @@ public sealed class ExchangeClockService : IMarketSessionService
     public TimeSpan GetMaxQuoteAge(MarketSession session) => session switch
     {
         MarketSession.Open => TimeSpan.FromSeconds(60),
-        MarketSession.PreMarket or MarketSession.AfterHours => TimeSpan.FromMinutes(5),
+        MarketSession.PreMarket or MarketSession.AfterHours => TimeSpan.FromMinutes(60),
         MarketSession.Closed => TimeSpan.FromHours(48), // Allows after-hours/weekend trading against Friday's close
         _ => TimeSpan.FromSeconds(60)
     };

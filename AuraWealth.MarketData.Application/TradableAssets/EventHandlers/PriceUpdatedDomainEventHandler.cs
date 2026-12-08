@@ -30,6 +30,7 @@ public sealed class PriceUpdatedDomainEventHandler(
             ObservedAtUtc = notification.ObservedAtUtc
         };
 
+        await publisher.Publish(integrationEvent, cancellationToken);
         await priceTickRepository.AddAsync(tick, cancellationToken);
     }
 }
