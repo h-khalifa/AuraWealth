@@ -5,8 +5,9 @@
     <Project Path="AuraWealth.BuildingBlocks.Infrastructure/AuraWealth.BuildingBlocks.Infrastructure.csproj" Id="34ac51e4-26ff-46e8-a941-a65203899f0b" />
   </Folder>
   <Folder Name="/Modules/" />
-  <Folder Name="/Modules/MarketData/">
+  <Folder Name="/Modules/MarketData/" Id="f31c602f-a498-516e-0e30-9d7434903db9">
     <Project Path="AuraWealth.MarketData.Application/AuraWealth.MarketData.Application.csproj" Id="a4231364-1c1c-4a64-8b0d-77f195d8685a" />
+    <Project Path="AuraWealth.MarketData.Contracts/AuraWealth.MarketData.Contracts.csproj" Id="16643b5c-d007-43f2-b3b5-312c3dd39c7d" />
     <Project Path="AuraWealth.MarketData.Domain/AuraWealth.MarketData.Domain.csproj" Id="706324fd-1b43-43d7-bb16-71200581c9e3" />
     <Project Path="AuraWealth.MarketData.Infrastructure/AuraWealth.MarketData.Infrastructure.csproj" Id="f6d6af42-b004-43b6-8eb5-ea3cb1f457c4" />
   </Folder>

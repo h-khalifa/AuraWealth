@@ -1,7 +1,9 @@
-﻿using System.Reflection;
+﻿using AuraWealth.MarketData.Application.Services;
+using AuraWealth.MarketData.Contracts;
 using AuraWealth.MarketData.Domain.Services;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace AuraWealth.MarketData.Application;
 
@@ -19,6 +21,7 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(assembly);
 
         services.AddSingleton<IMarketSessionService, ExchangeClockService>();
+        services.AddScoped<IMarketDataProvider, MarketDataProvider>();
 
         return services;
     }
