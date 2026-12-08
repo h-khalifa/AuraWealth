@@ -1,6 +1,7 @@
 using AuraWealth.PortfolioTrading.Application;
 using AuraWealth.PortfolioTrading.Infrastructure;
 using AuraWealth.WebAPI.Utilities;
+using Azure.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +22,10 @@ builder.Services.AddProblemDetails();
 builder.Services.AddPortfolioTradingInfrastructureServices(builder.Configuration);
 // 3. Wire up the Application Layer (MediatR, FluentValidation)
 builder.Services.AddPortfolioTradingApplicationServices();
+builder.Services.AddApplicationInsightsTelemetry(new Microsoft.ApplicationInsights.AspNetCore.Extensions.ApplicationInsightsServiceOptions
+{
+    ConnectionString = builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"]
+});
 
 var app = builder.Build();
 
