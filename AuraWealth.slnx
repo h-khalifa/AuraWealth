@@ -20,4 +20,5 @@
   </Folder>
   <Project Path="AuraWealth.DbMigrator/AuraWealth.DbMigrator.csproj" Id="bc2d6489-deb3-468c-9934-9bd47a4116a3" />
   <Project Path="AuraWealth.WebAPI/AuraWealth.WebAPI.csproj" Id="edce73a6-4485-45ef-9d9b-171e7bebca88" />
+  <Project Path="FuncApp.AuraWealth.ProfileHistory/FuncApp.AuraWealth.ProfileHistory.csproj" Id="bd5c2edf-7693-43ba-a076-46cba11dcfa1" />
 </Solution>
