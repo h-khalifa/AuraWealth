@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace AuraWealth.BuildingBlocks.Application.IntegrationEvents
+namespace AuraWealth.Identity.Contracts.Events
 {
     public class UserRegisteredIntegrationEvent : INotification
     {

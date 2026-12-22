@@ -1,4 +1,4 @@
-﻿using AuraWealth.BuildingBlocks.Application.IntegrationEvents;
+﻿using AuraWealth.Identity.Contracts.Events;
 using AuraWealth.BuildingBlocks.Application.Interfaces;
 using AuraWealth.BuildingBlocks.Domain;
 using AuraWealth.PortfolioTrading.Domain.TraderProfiles;
