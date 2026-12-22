@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AuraWealth.BuildingBlocks.Application\AuraWealth.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\AuraWealth.MarketData.Contracts\AuraWealth.MarketData.Contracts.csproj" />
     <ProjectReference Include="..\AuraWealth.PortfolioTrading.Domain\AuraWealth.PortfolioTrading.Domain.csproj" />
   </ItemGroup>
 
