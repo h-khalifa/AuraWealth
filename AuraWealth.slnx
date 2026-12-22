@@ -5,6 +5,12 @@
     <Project Path="AuraWealth.BuildingBlocks.Infrastructure/AuraWealth.BuildingBlocks.Infrastructure.csproj" Id="34ac51e4-26ff-46e8-a941-a65203899f0b" />
   </Folder>
   <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Identity/">
+    <Project Path="AuraWealth.Identity.Application/AuraWealth.Identity.Application.csproj" Id="9e380bff-f11b-4646-b6c3-7c0900ce3740" />
+    <Project Path="AuraWealth.Identity.Contracts/AuraWealth.Identity.Contracts.csproj" Id="9c8843fa-7f83-48fb-b40f-2bda4a0e1f9e" />
+    <Project Path="AuraWealth.Identity.Domain/AuraWealth.Identity.Domain.csproj" Id="125b6e60-9b91-4bc6-aad6-ec8677d7f3c4" />
+    <Project Path="AuraWealth.Identity.Infrastructure/AuraWealth.Identity.Infrastructure.csproj" Id="4c7b2f54-4b9f-4ebf-b2db-bebf6adbef42" />
+  </Folder>
   <Folder Name="/Modules/MarketData/" Id="f31c602f-a498-516e-0e30-9d7434903db9">
     <Project Path="AuraWealth.MarketData.Application/AuraWealth.MarketData.Application.csproj" Id="a4231364-1c1c-4a64-8b0d-77f195d8685a" />
     <Project Path="AuraWealth.MarketData.Contracts/AuraWealth.MarketData.Contracts.csproj" Id="16643b5c-d007-43f2-b3b5-312c3dd39c7d" />
